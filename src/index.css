@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════
+   WARISAN KAIN – Global Stylesheet
+   Tailwind v4 @theme + custom utilities
+═══════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Earthy Color Palette ───────────────────── */
+  --color-brown-950:  #1a0c03;
+  --color-brown-900:  #2e1505;
+  --color-brown-800:  #4a2209;
+  --color-brown-700:  #6b3a1f;
+  --color-brown-600:  #8c4e2e;
+  --color-brown-500:  #a86640;
+  --color-brown-400:  #c48055;
+
+  --color-cream-50:   #fffdf8;
+  --color-cream-100:  #fdf6ec;
+  --color-cream-200:  #f5e6cc;
+  --color-cream-300:  #ead8b4;
+
+  --color-gold-300:   #dbb96a;
+  --color-gold-400:   #c9a84c;
+  --color-gold-500:   #a68834;
+
+  --color-maroon-700: #7b1c1c;
+  --color-maroon-800: #6b1313;
+
+  /* ── Typography ─────────────────────────────── */
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans:  "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ── Reset ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream-50);
+  color: var(--color-brown-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Base Typography Classes ───────────────────── */
+.font-serif { font-family: var(--font-serif) !important; }
+.font-sans  { font-family: var(--font-sans)  !important; }
+
+/* ── Batik SVG Dot Overlay ─────────────────────── */
+.batik-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23c9a84c' fill-opacity='0.10'/%3E%3Ccircle cx='0' cy='0'   r='1.5' fill='%23c9a84c' fill-opacity='0.10'/%3E%3Ccircle cx='60' cy='0'  r='1.5' fill='%23c9a84c' fill-opacity='0.10'/%3E%3Ccircle cx='0' cy='60'  r='1.5' fill='%23c9a84c' fill-opacity='0.10'/%3E%3Ccircle cx='60' cy='60' r='1.5' fill='%23c9a84c' fill-opacity='0.10'/%3E%3Ccircle cx='15' cy='15' r='1'   fill='%23c9a84c' fill-opacity='0.06'/%3E%3Ccircle cx='45' cy='15' r='1'   fill='%23c9a84c' fill-opacity='0.06'/%3E%3Ccircle cx='15' cy='45' r='1'   fill='%23c9a84c' fill-opacity='0.06'/%3E%3Ccircle cx='45' cy='45' r='1'   fill='%23c9a84c' fill-opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Navbar Utilities ──────────────────────────── */
+.nav-link {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.25s;
+  padding-bottom: 4px;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 1px; width: 0;
+  background: var(--color-gold-400);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
+
+/* "Light" variant (over dark hero background) */
+.nav-link-light  { color: rgba(253,246,236,0.80); }
+.nav-link-light:hover  { color: var(--color-gold-300); }
+
+/* "Dark" variant (after scroll – light bg) */
+.nav-link-dark   { color: var(--color-brown-700); }
+.nav-link-dark:hover   { color: var(--color-gold-500); }
+
+/* ── Button Utilities ──────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  background-color: var(--color-gold-400);
+  color: var(--color-brown-900);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(201,168,76,0.28);
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background-color: var(--color-gold-300);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(201,168,76,0.38);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  background: transparent;
+  border: 1.5px solid rgba(253,246,236,0.35);
+  color: var(--color-cream-200);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.btn-ghost:hover {
+  border-color: rgba(201,168,76,0.6);
+  color: var(--color-gold-300);
+  transform: translateY(-2px);
+}
+
+.btn-outline-brown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  background: transparent;
+  border: 2px solid var(--color-brown-700);
+  color: var(--color-brown-800);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.btn-outline-brown:hover {
+  background: var(--color-brown-800);
+  color: var(--color-cream-100);
+  transform: translateY(-2px);
+}
+
+/* ── WhatsApp Button ───────────────────────────── */
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: #25D366;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-wa:hover {
+  background: #1ebe5d;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37,211,102,0.35);
+}
+
+/* ── Card ──────────────────────────────────────── */
+.product-card {
+  background: var(--color-cream-50);
+  border: 1px solid var(--color-cream-200);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(46,21,5,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(46,21,5,0.16);
+}
+.product-card .card-img {
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+.product-card .card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.product-card:hover .card-img img {
+  transform: scale(1.08);
+}
+
+/* Overlay on card hover */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(46,21,5,0);
+  transition: background 0.4s ease;
+}
+.product-card:hover .card-overlay {
+  background: rgba(46,21,5,0.22);
+}
+
+/* ── Section Divider ───────────────────────────── */
+.gold-divider {
+  width: 3rem;
+  height: 2px;
+  background: var(--color-gold-400);
+  border-radius: 99px;
+}
+
+/* ── Eyebrow / Label ───────────────────────────── */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-500);
+}
+
+/* ── Footer ────────────────────────────────────── */
+.footer-bg {
+  background: linear-gradient(160deg, #1a0c03 0%, #2e1505 50%, #3b1a0a 100%);
+}
+.footer-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: rgba(253,246,236,0.55);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition: color 0.2s;
+}
+.footer-link:hover { color: var(--color-gold-400); }
+.footer-link::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold-400);
+  transition: width 0.3s ease;
+}
+.footer-link:hover::before { width: 0.75rem; }
+
+.newsletter-input {
+  flex: 1;
+  padding: 0.625rem 1rem 0.625rem 2.25rem;
+  border-radius: 9999px;
+  background: rgba(253,246,236,0.06);
+  border: 1px solid rgba(253,246,236,0.14);
+  color: var(--color-cream-100);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.newsletter-input::placeholder { color: rgba(253,246,236,0.30); }
+.newsletter-input:focus { border-color: rgba(201,168,76,0.5); }
