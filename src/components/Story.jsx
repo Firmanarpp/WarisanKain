@@ -11,13 +11,13 @@ export default function Story() {
   return (
     <section
       id="cerita"
-      style={{ padding: "6rem 0", background: "var(--color-cream-100)", overflow: "hidden" }}
+      style={{ padding: "clamp(3.5rem, 8vw, 6rem) 0", background: "var(--color-cream-100)", overflow: "hidden" }}
     >
       <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 2rem" }}>
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 28rem), 1fr))",
-          gap: "4rem",
+          gap: "clamp(2rem, 6vw, 4rem)",
           alignItems: "center",
         }}>
 
@@ -29,10 +29,10 @@ export default function Story() {
             transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
             style={{ position: "relative" }}
           >
-            {/* Decorative gold frame */}
+            {/* Decorative gold frame — hidden on small screens to avoid overflow */}
             <div style={{
-              position: "absolute", top: "-1rem", left: "-1rem",
-              right: "1rem", bottom: "-1rem",
+              position: "absolute", top: "-1rem", left: "-0.5rem",
+              right: "0.5rem", bottom: "-1rem",
               border: "2px solid rgba(201,168,76,0.35)",
               borderRadius: "1.25rem",
               pointerEvents: "none",
@@ -46,7 +46,7 @@ export default function Story() {
               boxShadow: "0 24px 64px rgba(46,21,5,0.22)",
             }}>
               <img
-                src="https://images.unsplash.com/photo-1610701596061-2ecf227e85b2?w=800&q=85"
+                src="/story-batik.png"
                 alt="Pengrajin batik sedang membatik dengan canting"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                 loading="lazy"
@@ -59,15 +59,15 @@ export default function Story() {
             </div>
 
             {/* Floating year badge */}
-            <div style={{
-              position: "absolute", bottom: "-1.5rem", right: "-1.5rem",
+            <div className="story-badge" style={{
+              position: "absolute", bottom: "-1.5rem", right: "-0.5rem",
               background: "var(--color-brown-800)",
               color: "var(--color-cream-100)",
               borderRadius: "1rem",
               padding: "1rem 1.5rem",
               boxShadow: "0 12px 32px rgba(46,21,5,0.30)",
             }}>
-              <p className="font-serif" style={{ fontSize: "2rem", fontWeight: 700, color: "var(--color-gold-400)", lineHeight: 1 }}>1994</p>
+              <p className="font-serif badge-year" style={{ fontSize: "2rem", fontWeight: 700, color: "var(--color-gold-400)", lineHeight: 1 }}>1994</p>
               <p className="font-sans" style={{ fontSize: "0.65rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(253,246,236,0.65)", marginTop: "0.25rem" }}>Berdiri Sejak</p>
             </div>
           </motion.div>

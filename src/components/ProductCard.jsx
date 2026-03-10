@@ -113,7 +113,7 @@ export default function ProductCard({ product }) {
             }}>
               Ukuran Tersedia
             </p>
-            <div style={{ display: "flex", gap: "0.35rem", flexWrap: "wrap" }}>
+            <div className="size-chips" style={{ display: "flex", gap: "0.35rem", flexWrap: "wrap" }}>
               {product.sizes.map((s) => (
                 <span
                   key={s}
@@ -154,7 +154,7 @@ export default function ProductCard({ product }) {
         <div style={{ flex: 1 }} />
 
         {/* Price + WA Button */}
-        <div style={{
+        <div className="card-price-row" style={{
           display: "flex", alignItems: "center", justifyContent: "space-between",
           paddingTop: "1rem",
           borderTop: "1px solid var(--color-cream-200)",

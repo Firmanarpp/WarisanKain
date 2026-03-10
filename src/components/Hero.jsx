@@ -35,7 +35,7 @@ export default function Hero() {
       <div style={{
         position: "relative", zIndex: 10,
         maxWidth: "56rem", margin: "0 auto",
-        padding: "6rem 1.5rem 4rem",
+        padding: "clamp(5rem, 12vh, 8rem) 1.25rem 4rem",
         textAlign: "center",
       }}>
         {/* Eyebrow */}
@@ -95,6 +95,7 @@ export default function Hero() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
+          className="hero-cta-row"
           style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "center" }}
         >
           <a href="#koleksi" className="btn-primary">

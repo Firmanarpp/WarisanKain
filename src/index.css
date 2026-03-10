@@ -280,3 +280,84 @@ body {
 }
 .newsletter-input::placeholder { color: rgba(253,246,236,0.30); }
 .newsletter-input:focus { border-color: rgba(201,168,76,0.5); }
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE – Mobile First  (< 768px)
+═══════════════════════════════════════════════════ */
+
+/* ── Scroll padding so sticky navbar doesn't cover section headers ── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+@media (max-width: 767px) {
+
+  /* ── Hero ── */
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.875rem;
+  }
+  .hero-cta-row .btn-primary,
+  .hero-cta-row .btn-ghost {
+    width: 100%;
+    max-width: 18rem;
+    justify-content: center;
+  }
+
+  /* ── Product Card: Price + WA row ── */
+  .card-price-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .card-price-row .btn-wa {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  /* ── Product Card: Size chips wrap naturally ── */
+  .size-chips {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  /* ── Story section: keep badge inside bounds ── */
+  .story-badge {
+    bottom: -1rem;
+    right: -0.75rem;
+    padding: 0.75rem 1.1rem;
+  }
+  .story-badge .badge-year {
+    font-size: 1.5rem;
+  }
+
+  /* ── Section padding adjustment ── */
+  .section-pad {
+    padding: 4rem 0;
+  }
+
+  /* ── Catalog filter tabs: center and allow natural wrap ── */
+  .filter-tabs {
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  /* ── Footer: text center on mobile ── */
+  .footer-brand-col {
+    align-items: flex-start;
+  }
+}
+
+/* ── Very small phones (< 380px) ── */
+@media (max-width: 380px) {
+  .btn-primary, .btn-ghost, .btn-outline-brown {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.8rem;
+  }
+  .product-card .card-img {
+    aspect-ratio: 3/2;
+  }
+}
+
